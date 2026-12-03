@@ -1,2 +1,1 @@
-# LAUNDRY-PICK-UP-SYSTEM
-A web-based laundry management system that allows customers to book laundry pick-up services online, track their laundry status, and manage transactions. Features include service management, customer management, and real-time status tracking (Pending, Picked-up, Washing, Ready, Delivered).
+A simple web-based Laundry Pick-Up Management System built using Python, Flask, MySQL, HTML, and CSS. This system allows users to manage customer information, laundry orders, and pick-up schedules. It includes CRUD functionality, duplicate pick-up prevention, and date validation to help organize and manage laundry transactions efficiently.
