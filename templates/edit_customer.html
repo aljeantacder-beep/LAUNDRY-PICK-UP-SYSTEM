@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Customer</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Edit Customer</h1>
+
+        <form method="POST">
+
+            <label>Customer Name:</label>
+            <input type="text"
+                   name="customer_name"
+                   value="{{ customer.customer_name }}"
+                   required>
+
+            <label>Phone Number:</label>
+            <input type="text"
+                   name="phone"
+                   value="{{ customer.phone }}"
+                   required>
+
+            <label>Address:</label>
+            <textarea name="address" required>{{ customer.address }}</textarea>
+
+            <button type="submit" class="btn">
+                Update Customer
+            </button>
+
+            <a href="{{ url_for('customers') }}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

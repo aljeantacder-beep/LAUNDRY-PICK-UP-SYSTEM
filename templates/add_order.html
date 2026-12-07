@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laundry Order Form</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>{{ 'Edit Laundry Order' if order else 'Add Laundry Order' }}</h1>
+
+        <form method="POST">
+
+            <label>Select Customer:</label>
+            <select name="customer_id" required>
+                <option value="">-- Select Customer --</option>
+
+                {% for customer in customers %}
+                <option value="{{ customer.customer_id }}"
+                    {% if order and order.customer_id == customer.customer_id %}
+                        selected
+                    {% endif %}>
+                    {{ customer.customer_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Laundry Type:</label>
+            <select name="laundry_type" required>
+                <option value="">-- Select Laundry Type --</option>
+
+                <option value="Regular"
+                    {% if order and order.laundry_type == 'Regular' %}selected{% endif %}>
+                    Regular
+                </option>
+
+                <option value="Comforter"
+                    {% if order and order.laundry_type == 'Comforter' %}selected{% endif %}>
+                    Comforter
+                </option>
+
+                <option value="Dry Cleaning"
+                    {% if order and order.laundry_type == 'Dry Cleaning' %}selected{% endif %}>
+                    Dry Cleaning
+                </option>
+            </select>
+
+            <label>Weight (kg):</label>
+            <input type="number"
+                   name="weight"
+                   step="0.01"
+                   min="0.01"
+                   value="{{ order.weight if order else '' }}"
+                   required>
+
+            <label>Total Amount (₱):</label>
+            <input type="number"
+                   name="total_amount"
+                   step="0.01"
+                   min="0"
+                   value="{{ order.total_amount if order else '' }}"
+                   required>
+
+            <label>Order Status:</label>
+            <select name="order_status" required>
+                {% for status in ['Pending', 'Washing', 'Ready for Pickup', 'Completed'] %}
+                <option value="{{ status }}"
+                    {% if order and order.order_status == status %}
+                        selected
+                    {% elif not order and status == 'Pending' %}
+                        selected
+                    {% endif %}>
+                    {{ status }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn">
+                {{ 'Update Order' if order else 'Save Order' }}
+            </button>
+
+            <a href="{{ url_for('orders') }}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

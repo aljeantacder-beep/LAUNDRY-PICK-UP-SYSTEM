@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laundry Pick-Up System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Laundry System</h2>
+
+        <a href="/" class="active">Dashboard</a>
+        <a href="/customers">Customers</a>
+        <a href="/orders">Laundry Orders</a>
+        <a href="/pickups">Pick-Ups</a>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Dashboard</h1>
+        <p>Welcome to Laundry Pick-Up Management System!</p>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Customers</h3>
+                <h2>{{ total_customers }}</h2>
+                <p>Registered Customers</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Orders</h3>
+                <h2>{{ total_orders }}</h2>
+                <p>Recorded Laundry Orders</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Pick-Ups</h3>
+                <h2>{{ total_pickups }}</h2>
+                <p>Registered Pick-Ups</p>
+            </div>
+
+        </div>
+
+       
+<div class="dashboard-welcome">
+    <h2>System Overview</h2>
+    <p>
+        Manage your customers, laundry orders,
+        and pick-up records easily using this system.
+    </p>
+</div>
+
+<div class="container">
+    <h2>Recent Laundry Orders</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Laundry Type</th>
+                <th>Weight (kg)</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in recent_orders %}
+            <tr>
+                <td>{{ order.order_id }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.laundry_type }}</td>
+                <td>{{ order.weight }}</td>
+                <td>₱{{ order.total_amount }}</td>
+                <td>{{ order.order_status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No laundry orders available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/orders" class="btn">View All Orders</a>
+</div>

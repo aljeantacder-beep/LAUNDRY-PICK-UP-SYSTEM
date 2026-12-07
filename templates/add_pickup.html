@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pick-Up Form</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>{{ 'Edit Pick-Up' if pickup else 'Schedule Pick-Up' }}</h1>
+
+        <form method="POST">
+
+            {% if not pickup %}
+            <label>Select Laundry Order:</label>
+
+            <select name="order_id" required>
+                <option value="">-- Select Order --</option>
+
+                {% for order in orders %}
+                <option value="{{ order.order_id }}">
+                    Order #{{ order.order_id }} -
+                    {{ order.customer_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            {% else %}
+            <label>Order ID:</label>
+            <input type="text"
+                   value="{{ pickup.order_id }}"
+                   disabled>
+            {% endif %}
+
+            
+            <label>Pick-Up Date:</label>
+            <input type="date"
+                   id="pickup_date"
+                   name="pickup_date"
+                   value="{{ pickup.pickup_date if pickup else '' }}"
+                   required>
+
+
+            <label>Pick-Up Time:</label>
+            <input type="time"
+                   name="pickup_time"
+                   value="{{ pickup.pickup_time if pickup else '' }}"
+                   required>
+
+            <label>Pick-Up Status:</label>
+            <select name="pickup_status" required>
+
+                {% for status in ['Scheduled', 'Picked Up', 'Cancelled'] %}
+                <option value="{{ status }}"
+                    {% if pickup and pickup.pickup_status == status %}
+                        selected
+                    {% elif not pickup and status == 'Scheduled' %}
+                        selected
+                    {% endif %}>
+                    {{ status }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="btn">
+                {{ 'Update Pick-Up' if pickup else 'Save Pick-Up' }}
+            </button>
+
+            <a href="{{ url_for('pickups') }}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+    <script>
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+
+        const minDate = `${year}-${month}-${day}`;
+
+        document.getElementById('pickup_date').min = minDate;
+    </script>
+
+</body>
+</html>
